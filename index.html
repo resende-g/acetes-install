@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Nada fora deste endereço pode ser pedido pela página. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Acetes: a internet é um mar</title>
+<meta name="description" content="Coleta de dados e documentos da web para empresas, escritórios e pessoas físicas. Você mostra o caminho uma vez, no Chrome; o Acetes repete em massa e guarda tudo no seu computador.">
+<link rel="canonical" href="https://resende-g.github.io/acetes-install/">
+<meta name="theme-color" content="#dfe9f3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Acetes">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://resende-g.github.io/acetes-install/">
+<meta property="og:title" content="A internet é um mar. O Acetes sabe navegar.">
+<meta property="og:description" content="Você mostra o caminho uma vez, no Chrome. Ele repete em massa e guarda os dados e os documentos no seu computador.">
+<meta property="og:image" content="https://resende-g.github.io/acetes-install/imagens/capa.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="840">
+<meta property="og:image:alt" content="Busto de um velho timoneiro negro, em pedra preta e mármore branco, de chapéu de pirata e tapa-olho, emergindo do mar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="imagens/icone.png">
+<link rel="preload" as="font" type="font/woff2" href="fontes/archivo-black.woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script type="module" src="viagem.js"></script>
+</head>
+<body>
+<a class="pular" href="#inicio">Pular para o conteúdo</a>
+<canvas id="mar" aria-hidden="true"></canvas>
+
+<header class="topo">
+  <a class="marca" href="#inicio"><img src="imagens/icone.png" alt="" width="36" height="36">Acetes</a>
+  <button type="button" id="pausa" class="botao" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="parar" d="M9 6v12M15 6v12"/><path class="mover" d="M8 5.5v13l10-6.5z"/></svg><span>Parar o mar</span></button>
+  <a class="botao forte" href="#contato">Pedir demonstração</a>
+</header>
+
+<main id="viagem" tabindex="0" aria-label="Página que rola para a direita">
+  <section id="inicio" aria-labelledby="t-inicio">
+    <div class="abertura">
+      <h1 id="t-inicio">A internet é&nbsp;um&nbsp;mar. O&nbsp;Acetes sabe navegar.</h1>
+      <div class="vidro convite">
+        <p>Você mostra uma vez, no Chrome, o caminho até os dados e documentos de um site. Ele repete em massa e traz tudo organizado para o seu computador.</p>
+        <p class="acoes"><a class="botao forte" href="#problema">Começar a viagem <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+    </div>
+    <div id="busto" role="img" aria-label="Busto do Acetes: um velho timoneiro negro, em pedra preta e mármore branco, de chapéu de pirata e tapa-olho, emergindo do mar"></div>
+  </section>
+
+  <section id="problema" aria-labelledby="t-problema">
+    <div class="vidro texto">
+      <h2 id="t-problema">Copiar página por página é atravessar o mar a remo</h2>
+      <p>Abrir, conferir, baixar, renomear, colar na planilha. E começar de novo no item seguinte.</p>
+      <p>Faça a conta do seu caso.</p>
+    </div>
+    <form class="vidro conta" id="conta" aria-label="Quanto tempo a coleta manual toma">
+      <label for="itens">Documentos ou registros por mês <output id="v-itens" for="itens">200</output></label>
+      <input id="itens" type="range" min="20" max="2000" step="20" value="200">
+      <label for="minutos">Minutos em cada um <output id="v-minutos" for="minutos">3</output></label>
+      <input id="minutos" type="range" min="1" max="15" value="3">
+      <p class="total" role="status"><strong id="horas">10 horas</strong> por mês copiando e colando. <span id="ano">Em um ano, 120 horas.</span></p>
+    </form>
+  </section>
+
+  <section id="ensinar" aria-labelledby="t-ensinar">
+    <div class="vidro texto">
+      <h2 id="t-ensinar">Mostre o caminho uma vez</h2>
+      <p>Você usa o site como sempre. O Acetes acompanha, aprende os passos e reconhece o que se repete na lista. Não precisa programar.</p>
+      <p><strong>Experimente:</strong> clique em um número, um relator ou uma data.</p>
+    </div>
+    <div class="vidro pagina" id="demonstracao">
+      <p class="barra"><span>tribunal.example/busca</span></p>
+      <table>
+        <caption>Resultados para “dano moral”</caption>
+        <thead><tr><th scope="col">Número</th><th scope="col">Relator</th><th scope="col">Data</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="aprendido">
+        <p id="aviso" role="status">Ele ainda não aprendeu nada desta página.</p>
+        <button type="button" class="botao forte" id="coletar" disabled>Coletar todos</button>
+      </div>
+      <p class="miudo">Simulação com dados fictícios.</p>
+    </div>
+  </section>
+
+  <section id="coletar-em-massa" aria-labelledby="t-coletar">
+    <div class="vidro texto">
+      <h2 id="t-coletar">Ele refaz a viagem quantas vezes você pedir</h2>
+      <ul>
+        <li><strong>Várias buscas de uma vez.</strong> Dê os termos, os números ou as datas, e ele cruza as combinações.</li>
+        <li><strong>Com hora marcada.</strong> Agende e receba só o que for novo.</li>
+        <li><strong>Retoma de onde parou.</strong> Caiu a internet? O que já veio está guardado.</li>
+        <li><strong>O site mudou?</strong> Ele refaz o caminho e pergunta só o que não achou.</li>
+      </ul>
+    </div>
+    <figure class="vidro captura">
+      <img src="imagens/painel.webp" width="1860" height="1185" loading="lazy" decoding="async" alt="Tela Áreas do Acetes: a área Jurisprudência, com uma fonte e um bot que encontrou e coletou três documentos, sem falhas">
+      <figcaption>O painel do Acetes, com dados fictícios.</figcaption>
+    </figure>
+  </section>
+
+  <section id="receber" aria-labelledby="t-receber">
+    <div class="vidro texto">
+      <h2 id="t-receber">A carga chega em ordem</h2>
+      <p>Cada documento chega em três formas, ligadas entre si e com busca por palavra, data e qualquer dado coletado.</p>
+      <p>O Markdown abre no Obsidian e no <a href="https://resende-g.github.io/prometeu/">Prometeu</a>, que liga as normas, os julgados e as pessoas citadas.</p>
+    </div>
+    <div class="carga">
+      <article class="vidro original"><h3>O original</h3><p>O arquivo exatamente como veio do site, para conferir e provar.</p>
+        <div class="folha" aria-hidden="true"><b>ACÓRDÃO</b><i></i><i></i><i></i><i></i><i></i></div></article>
+      <article class="vidro"><h3>O texto</h3><p>Em Markdown, pronto para ler, buscar e usar com IA.</p>
+        <pre tabindex="0" role="region" aria-label="Exemplo em Markdown"># Acórdão 0000001
+
+relator: Fulana de Tal
+data: 2026-03-12
+
+## Ementa
+
+Contrato de locação.
+Dano moral configurado.</pre></article>
+      <article class="vidro"><h3>A tabela</h3><p>Os dados que você marcou, em planilha para o Excel ou em JSON.</p>
+        <pre tabindex="0" role="region" aria-label="Exemplo de tabela">numero;relator;data
+0000001;Fulana de Tal;12/03
+0000002;Beltrano;14/03
+0000003;Sicrana;15/03
+0000004;Beltrano;19/03</pre></article>
+    </div>
+  </section>
+
+  <section id="para-quem" aria-labelledby="t-quem">
+    <div class="vidro texto curto">
+      <h2 id="t-quem">Quem sobe a bordo</h2>
+      <p>Quem depende de informação pública e perde horas buscando.</p>
+    </div>
+    <div class="tripulacao">
+      <article class="vidro"><h3>Escritórios</h3><p>Acórdãos, leis e decisões das fontes que a equipe já consulta, por termo, data ou número, cada peça com o original ao lado.</p></article>
+      <article class="vidro"><h3>Empresas</h3><p>Editais, normas, catálogos e relatórios publicados na web viram planilha e arquivo, na hora que você marcar.</p></article>
+      <article class="vidro"><h3>Pessoas físicas</h3><p>Pesquisa acadêmica, estudo para concurso, reportagem: numa pasta só, os documentos que você abriria um por um.</p></article>
+    </div>
+  </section>
+
+  <section id="regras" aria-labelledby="t-regras">
+    <div class="vidro texto">
+      <h2 id="t-regras">O leme é seu</h2>
+      <p>Nas <cite>Metamorfoses</cite>, de Ovídio, Acetes é o timoneiro que aprendeu a se guiar pelas estrelas e o único da tripulação a reconhecer um deus a bordo. Bom piloto respeita o mar.</p>
+      <p>Nenhum programa de coleta garante passar por toda proteção. Este não promete isso.</p>
+    </div>
+    <dl class="vidro garantias">
+      <div><dt>Fica no seu computador</dt><dd>Os documentos, os dados e as contas em que você entrou. Sem telemetria e sem nuvem no meio.</dd></div>
+      <div><dt>O site pediu uma verificação?</dt><dd>O Acetes para, chama você e continua depois que você resolver.</dd></div>
+      <div><dt>O site limitou ou recusou?</dt><dd>Ele espera o tempo pedido ou para. Não se disfarça nem troca de IP para insistir.</dd></div>
+      <div><dt>Há dado pessoal?</dt><dd>A coleta precisa de base legal na LGPD, e dá para apagar de vez o que for pedido.</dd></div>
+    </dl>
+  </section>
+
+  <section id="contato" aria-labelledby="t-contato">
+    <div class="vidro texto porto">
+      <h2 id="t-contato">Que mar você precisa atravessar?</h2>
+      <p>Diga qual site você consulta e o que precisa trazer dele. A conversa começa por esse caso.</p>
+      <p class="acoes">
+        <a class="botao forte" href="mailto:gabrielalmeidaresende@proton.me?subject=Demonstra%C3%A7%C3%A3o%20do%20Acetes&amp;body=Site%20que%20consulto%3A%0AO%20que%20preciso%20coletar%3A%0AQuantos%20por%20m%C3%AAs%3A%0A">Pedir demonstração por e-mail</a>
+        <a class="botao" href="https://www.linkedin.com/in/gabriel-almeida-resende">Falar no LinkedIn</a>
+      </p>
+      <p class="miudo">gabrielalmeidaresende@proton.me</p>
+    </div>
+    <div class="vidro situacao">
+      <h3>Em que ponto está</h3>
+      <p>O Acetes está em pré-lançamento, para Windows. Já funciona de ponta a ponta nos testes; a prova em sites reais vem antes da primeira versão à venda.</p>
+      <p>É um programa pago, com licença por contrato.</p>
+      <p class="miudo">Feito por <a href="https://resende-g.github.io/">Gabriel Almeida Resende</a>. Esta página não usa cookies nem rastreia a visita.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="rota vidro" aria-label="Partes da página">
+  <ol>
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#problema">O problema</a></li>
+    <li><a href="#ensinar">Ensinar</a></li>
+    <li><a href="#coletar-em-massa">Coletar</a></li>
+    <li><a href="#receber">Receber</a></li>
+    <li><a href="#para-quem">Para quem</a></li>
+    <li><a href="#regras">Regras</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ol>
+</nav>
+</body>
+</html>
